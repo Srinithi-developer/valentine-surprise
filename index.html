@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .top-message {
+            margin-top: 20px;
+            font-size: 22px;
+            color: white;
+            font-weight: bold;
+            z-index: 2;
+            position: relative;
+        }
+
+        .container {
+            margin-top: 100px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: white;
+        }
+
+        .buttons {
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 20px;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: white;
+            color: #ff4d6d;
+            position: relative;
+        }
+
+        .success {
+            display: none;
+            font-size: 22px;
+            color: white;
+            margin-top: 30px;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            animation: float 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-message">
+    To Dhinakaran, From Srinithi 😘
+</div>
+
+<div class="container">
+    <h1>Will you be my Valentine? 🌹</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😅</button>
+    </div>
+
+    <div class="success" id="successMessage">
+        Yayyyyy! 💕 <br><br>
+        I knew you would say YES! <br><br>
+        I love you soooo much 😘💖🤗 <br><br>
+        So okay… let’s get married on April 6, 2026 💙❤️😜
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const successMessage = document.getElementById("successMessage");
+
+// NO button runs but never disappears
+noBtn.addEventListener("mouseover", function () {
+
+    const buttonWidth = noBtn.offsetWidth;
+    const buttonHeight = noBtn.offsetHeight;
+
+    const maxX = window.innerWidth - buttonWidth - 20;
+    const maxY = window.innerHeight - buttonHeight - 20;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// YES button shows message
+yesBtn.addEventListener("click", function () {
+    successMessage.style.display = "block";
+});
+
+// Floating blue & red hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    // Randomly choose red or blue heart
+    const hearts = ["💙❤️", "💙❤️"];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
